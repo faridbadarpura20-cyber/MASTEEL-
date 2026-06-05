@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MASTEEL REGISTER</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --purple-color: #8b5cf6;
+            --light-bg: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: var(--light-bg);
+            color: #333;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* MASTEEL Watermark */
+        body::before {
+            content: "MASTEEL";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 8vw;
+            font-weight: 900;
+            color: rgba(30, 58, 138, 0.04);
+            z-index: -1;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .container {
+            max-width: 1450px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            margin: 0;
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            margin: 5px 0 0 0;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #475569;
+            font-size: 0.9rem;
+        }
+
+        input, select, button {
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        button {
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-primary { background-color: var(--primary-color); color: white; border: none; }
+        .btn-primary:hover { background-color: #172554; }
+
+        .btn-success { background-color: var(--success-color); color: white; border: none; }
+        .btn-success:hover { background-color: #047857; }
+
+        .btn-danger { background-color: var(--danger-color); color: white; border: none; }
+        .btn-danger:hover { background-color: #b91c1c; }
+
+        .backup-section {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            background: white;
+            font-size: 0.92rem;
+        }
+
+        th, td {
+            padding: 10px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        tr:hover { background-color: #f8fafc; }
+
+        .attendance-select {
+            padding: 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            width: 120px;
+        }
+
+        .status-p { color: var(--success-color); }
+        .status-a { color: var(--danger-color); }
+        .status-hd { color: var(--warning-color); }
+        .status-ns { color: var(--purple-color); }
+        .status-hn { color: #ec4899; }
+
+        .salary-badge {
+            font-weight: bold;
+            color: var(--primary-color);
+            background: #dbeafe;
+            padding: 4px 6px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .net-salary-badge {
+            font-weight: bold;
+            color: white;
+            background: #1e40af;
+            padding: 4px 6px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .input-table {
+            width: 85px;
+            padding: 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .bal-dene { color: var(--success-color); font-weight: bold; }
+        .bal-lene { color: var(--danger-color); font-weight: bold; }
+
+        .action-btn {
+            padding: 4px 6px;
+            font-size: 0.78rem;
+            margin-bottom: 3px;
+            width: 100%;
+            display: block;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 1024px) {
+            .controls-grid { grid-template-columns: 1fr; }
+            .backup-section { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>MASTEEL REGISTER</h1>
+        <p>Staff Attendance, Advance & Salary Management System</p>
+    </header>
+
+    <!-- Controls Panel -->
+    <div class="controls-grid">
+        <div class="form-group">
+            <label for="monthSelect">Select Month & Year</label>
+            <input type="month" id="monthSelect" onchange="loadAttendanceData()">
+        </div>
+        
+        <div class="form-group">
+            <label for="workerName">New Worker Name</label>
+            <input type="text" id="workerName" placeholder="Enter full name">
+        </div>
+
+        <div class="form-group">
+            <label for="perDaySalary">Per Day Salary (₹)</label>
+            <input type="number" id="perDaySalary" placeholder="e.g. 500" value="500">
+        </div>
+
+        <div class="form-group" style="justify-content: flex-end;">
+            <button class="btn-primary" onclick="addWorker()">+ Add Worker</button>
+        </div>
+    </div>
+
+    <!-- Backup & Transfer Options -->
+    <div class="controls-grid" style="background: #e2e8f0;">
+        <div class="form-group">
+            <label style="color: #334155;">Data Transfer / Mobile Change Options</label>
+            <div class="backup-section">
+                <button class="btn-success" onclick="exportData()">⬇️ Export/Download Data File</button>
+                <button class="btn-primary" onclick="document.getElementById('importFile').click()">⬆️ Import/Upload Data File</button>
+                <input type="file" id="importFile" style="display: none;" accept=".json" onchange="importData(event)">
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Sheet Table -->
+    <div class="table-container">
+        <table id="registerTable">
+            <thead>
+                <tr>
+                    <th>Worker Name</th>
+                    <th>Per Day Rate</th>
+                    <th>Attendance (Today)</th>
+                    <th>Month Summary</th>
+                    <th>Gross Salary</th>
+                    <th>This Month Advance (Cut)</th>
+                    <th>Prev. Personal Udhaar</th>
+                    <th>Net Salary</th>
+                    <th>Amount Paid Now</th>
+                    <th>Closing Balance</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="workerRows">
+                <!-- Dynamic Data Will Load Here -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // Main Data Structure
+    let appData = {
+        workers: {}, // Format: { id: { name: '', rate: 500, prevDues: 0 } }
+        attendance: {} // Format: { '2026-06': { id: { present:X, lastEntry: 'P' ... } } }
+    };
+
+    // Initialize Page
+    document.addEventListener("DOMContentLoaded", () => {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        document.getElementById('monthSelect').value = `${year}-${month}`;
+
+        const localData = localStorage.getItem('masteel_reg_data');
+        if (localData) {
+            appData = JSON.parse(localData);
+        }
+        
+        loadAttendanceData();
+    });
+
+    function saveData() {
+        localStorage.setItem('masteel_reg_data', JSON.stringify(appData));
+    }
+
+    // Add New Worker
+    function addWorker() {
+        const nameInput = document.getElementById('workerName');
+        const rateInput = document.getElementById('perDaySalary');
+        
+        const name = nameInput.value.trim();
+        const rate = parseFloat(rateInput.value);
+
+        if (!name || isNaN(rate) || rate <= 0) {
+            alert("Please enter a valid Worker Name and Salary Rate.");
+            return;
+        }
+
+        const workerId = 'w_' + Date.now();
+        appData.workers[workerId] = {
+            name: name,
+            rate: rate,
+            prevDues: 0 
+        };
+
+        nameInput.value = '';
+        saveData();
+        loadAttendanceData();
+    }
+
+    // Update individual worker's per-day rate
+    function updateRate(workerId, newRate) {
+        if(appData.workers[workerId]) {
+            appData.workers[workerId].rate = parseFloat(newRate) || 0;
+            saveData();
+            loadAttendanceData();
+        }
+    }
+
+    // Update Personal Use Pending Dues
+    function updatePrevDues(workerId, duesAmount) {
+        if(appData.workers[workerId]) {
+            appData.workers[workerId].prevDues = parseFloat(duesAmount) || 0;
+            saveData();
+            loadAttendanceData();
+        }
+    }
+
+    // Update dynamic monthly figures
+    function updateMonthFigures(workerId, field, value) {
+        const selectedMonth = document.getElementById('monthSelect').value;
+        if (appData.attendance[selectedMonth] && appData.attendance[selectedMonth][workerId]) {
+            appData.attendance[selectedMonth][workerId][field] = parseFloat(value) || 0;
+            saveData();
+            loadAttendanceData();
+        }
+    }
+
+    // Load and Render Table
+    function loadAttendanceData() {
+        const selectedMonth = document.getElementById('monthSelect').value;
+        const tbody = document.getElementById('workerRows');
+        tbody.innerHTML = '';
+
+        if (!appData.attendance[selectedMonth]) {
+            appData.attendance[selectedMonth] = {};
+        }
+
+        const currentMonthData = appData.attendance[selectedMonth];
+
+        for (const workerId in appData.workers) {
+            const worker = appData.workers[workerId];
+            
+            if (!currentMonthData[workerId]) {
+                currentMonthData[workerId] = {
+                    present: 0, absent: 0, halfDay: 0, nightShift: 0, halfNight: 0,
+                    totalCalculatedDays: 0, grossSalary: 0,
+                    advanceTaken: 0, amountPaid: 0,
+                    lastEntryHistory: [] // To keep track of entries for cancellation
+                };
+            }
+
+            const stats = currentMonthData[workerId];
+            
+            // Safety Check
+            if(!stats.lastEntryHistory) stats.lastEntryHistory = [];
+            if(stats.advanceTaken === undefined) stats.advanceTaken = 0;
+            if(stats.amountPaid === undefined) stats.amountPaid = 0;
+            if(worker.prevDues === undefined) worker.prevDues = 0;
+
+            // Calculation Formula
+            const totalDays = (stats.present * 1) + (stats.nightShift * 1) + (stats.halfDay * 0.5) + (stats.halfNight * 0.5);
+            stats.totalCalculatedDays = totalDays;
+            stats.grossSalary = totalDays * worker.rate;
+            
+            const netSalary = stats.grossSalary - stats.advanceTaken;
+            const closingBalance = netSalary - worker.prevDues - stats.amountPaid;
+
+            let balanceClass = "bal-dene";
+            let balanceText = `₹ ${Math.round(closingBalance)} (Dene Baki)`;
+            if (closingBalance < 0) {
+                balanceClass = "bal-lene";
+                balanceText = `₹ ${Math.abs(Math.round(closingBalance))} (Lene Baki)`;
+            } else if (closingBalance === 0) {
+                balanceText = `₹ 0 (Clear)`;
+                balanceClass = "";
+            }
+
+            // Text configuration for Undo text hint
+            let undoHint = stats.lastEntryHistory.length > 0 ? `(${stats.lastEntryHistory[stats.lastEntryHistory.length - 1]})` : "";
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><strong>${worker.name}</strong></td>
+                <td>
+                    ₹ <input type="number" value="${worker.rate}" class="input-table" 
+                    onchange="updateRate('${workerId}', this.value)">
+                </td>
+                <td>
+                    <select class="attendance-select" onchange="markAttendance('${workerId}', this.value)">
+                        <option value="">-- Mark --</option>
+                        <option value="P" class="status-p">Full Day (+1)</option>
+                        <option value="HD" class="status-hd">Half Day (+0.5)</option>
+                        <option value="NS" class="status-ns">Night Full (+1)</option>
+                        <option value="HN" class="status-hn">Half Night (+0.5)</option>
+                        <option value="A" class="status-a">Absent (0)</option>
+                    </select>
+                </td>
+                <td style="font-size: 0.82rem; min-width: 130px; line-height: 1.3;">
+                    P:${stats.present||0} | A:${stats.absent||0} | HD:${stats.halfDay||0}<br>
+                    NS:${stats.nightShift||0} | HN:${stats.halfNight||0}<br>
+                    <strong>Days: ${stats.totalCalculatedDays.toFixed(1)}</strong>
+                </td>
+                <td><span class="salary-badge">₹ ${Math.round(stats.grossSalary)}</span></td>
+                <td>
+                    ₹ <input type="number" value="${stats.advanceTaken}" class="input-table" style="border-color: var(--danger-color);"
+                    onchange="updateMonthFigures('${workerId}', 'advanceTaken', this.value)">
+                </td>
+                <td>
+                    ₹ <input type="number" value="${worker.prevDues}" class="input-table" style="border-color: var(--warning-color);"
+                    onchange="updatePrevDues('${workerId}', this.value)">
+                </td>
+                <td><span class="net-salary-badge">₹ ${Math.round(netSalary)}</span></td>
+                <td>
+                    ₹ <input type="number" value="${stats.amountPaid}" class="input-table" style="border-color: var(--success-color);"
+                    onchange="updateMonthFigures('${workerId}', 'amountPaid', this.value)">
+                </td>
+                <td><span class="${balanceClass}">${balanceText}</span></td>
+                <td>
+                    <button class="btn-primary action-btn" style="background:#f59e0b;" onclick="undoAttendance('${workerId}')">↩️ Undo Entry ${undoHint}</button>
+                    <button class="btn-primary action-btn" style="background:#64748b;" onclick="resetMonthAttendance('${workerId}')">Reset Month</button>
+                    <button class="btn-danger action-btn" onclick="deleteWorker('${workerId}')">Remove</button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        }
+
+        if (Object.keys(appData.workers).length === 0) {
+            tbody.innerHTML = `<tr><td colspan="11" style="text-align:center; color:#888;">No workers added yet. Add workers from the top panel!</td></tr>`;
+        }
+    }
+
+    // Mark Attendance & Save History
+    function markAttendance(workerId, status) {
+        if (!status) return;
+        const selectedMonth = document.getElementById('monthSelect').value;
+        const stats = appData.attendance[selectedMonth][workerId];
+
+        if (status === 'P') stats.present = (stats.present || 0) + 1;
+        if (status === 'A') stats.absent = (stats.absent || 0) + 1;
+        if (status === 'HD') stats.halfDay = (stats.halfDay || 0) + 1;
+        if (status === 'NS') stats.nightShift = (stats.nightShift || 0) + 1;
+        if (status === 'HN') stats.halfNight = (stats.halfNight || 0) + 1;
+
+        // Push to history array for precise cancellation
+        if(!stats.lastEntryHistory) stats.lastEntryHistory = [];
+        stats.lastEntryHistory.push(status);
+
+        saveData();
+        loadAttendanceData();
+    }
+
+    // Undo / Cancel Last Mistaken Entry Option
+    function undoAttendance(workerId) {
+        const selectedMonth = document.getElementById('monthSelect').value;
+        const stats = appData.attendance[selectedMonth][workerId];
+
+        if (!stats.lastEntryHistory || stats.lastEntryHistory.length === 0) {
+            alert("No more recent entries to undo for this worker in this month.");
+            return;
+        }
+
+        // Pop last item
+        const lastStatus = stats.lastEntryHistory.pop();
+
+        // Minus from respective count
+        if (lastStatus === 'P' && stats.present > 0) stats.present--;
+        if (lastStatus === 'A' && stats.absent > 0) stats.absent--;
+        if (lastStatus === 'HD' && stats.halfDay > 0) stats.halfDay--;
+        if (lastStatus === 'NS' && stats.nightShift > 0) stats.nightShift--;
+        if (lastStatus === 'HN' && stats.halfNight > 0) stats.halfNight--;
+
+        saveData();
+        loadAttendanceData();
+    }
+
+    function resetMonthAttendance(workerId) {
+        if(confirm("Are you sure you want to reset current month data for this worker?")) {
+            const selectedMonth = document.getElementById('monthSelect').value;
+            appData.attendance[selectedMonth][workerId] = {
+                present: 0, absent: 0, halfDay: 0, nightShift: 0, halfNight: 0, totalCalculatedDays: 0, grossSalary: 0, advanceTaken: 0, amountPaid: 0, lastEntryHistory: []
+            };
+            saveData();
+            loadAttendanceData();
+        }
+    }
+
+    function deleteWorker(workerId) {
+        if (confirm("Are you sure you want to remove this worker permanently from all records?")) {
+            delete appData.workers[workerId];
+            for (const month in appData.attendance) {
+                if (appData.attendance[month][workerId]) delete appData.attendance[month][workerId];
+            }
+            saveData();
+            loadAttendanceData();
+        }
+    }
+
+    // Export Data (Backup)
+    function exportData() {
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData));
+        const downloadAnchor = document.createElement('a');
+        const now = new Date();
+        const dateStr = now.toISOString().slice(0,10);
+        downloadAnchor.setAttribute("href", dataStr);
+        downloadAnchor.setAttribute("download", `MASTEEL_Final_Backup_${dateStr}.json`);
+        document.body.appendChild(downloadAnchor);
+        downloadAnchor.click();
+        downloadAnchor.remove();
+    }
+
+    // Import Data (Restore)
+    function importData(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const parsedData = JSON.parse(e.target.result);
+                if (parsedData.workers && parsedData.attendance) {
+                    appData = parsedData;
+                    saveData();
+                    loadAttendanceData();
+                    alert("Data Imported Successfully! All data synced.");
+                } else {
+                    alert("Invalid File Format.");
+                }
+            } catch (err) {
+                alert("Error reading file.");
+            }
+        };
+        reader.readAsText(file);
+    }
+</script>
+
+</body>
+</html>
